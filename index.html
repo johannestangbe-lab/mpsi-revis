@@ -2072,4 +2072,2078 @@ Génère en français un JSON strict contenant :
     });
   </script>
 </body>
+</html><!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPSI Révision</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bg: '#0b0f19',
+            surface: '#131a29',
+            surfaceHover: '#1a2338',
+            borderSubtle: '#232d42',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    html:not(.dark) body {
+      background-color: #f4f6fb;
+      color: #0f172a;
+    }
+    html:not(.dark) header,
+    html:not(.dark) nav.sm\:hidden {
+      background-color: rgba(255, 255, 255, 0.94);
+      border-color: #e2e8f0;
+    }
+    html:not(.dark) .bg-\[\#131a29\],
+    html:not(.dark) .bg-\[\#131a29\]\/95 {
+      background-color: #ffffff !important;
+      border-color: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    html:not(.dark) .bg-\[\#0b0f19\],
+    html:not(.dark) .bg-\[\#0b0f19\]\/60,
+    html:not(.dark) .bg-\[\#0b0f19\]\/90,
+    html:not(.dark) .bg-\[\#0b0f19\]\/95 {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html:not(.dark) .text-white {
+      color: #0f172a !important;
+    }
+    html:not(.dark) .text-slate-200,
+    html:not(.dark) .text-slate-300 {
+      color: #334155 !important;
+    }
+    html:not(.dark) .text-slate-400,
+    html:not(.dark) .text-slate-500 {
+      color: #64748b !important;
+    }
+    html:not(.dark) input,
+    html:not(.dark) textarea,
+    html:not(.dark) select {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    .gradient-accent {
+      background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 100%);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .fab-glow {
+      box-shadow: 0 10px 30px -4px rgba(124, 58, 237, 0.55), 0 0 20px rgba(59, 130, 246, 0.35);
+    }
+    .fab-glow:hover {
+      box-shadow: 0 14px 36px -2px rgba(124, 58, 237, 0.75), 0 0 26px rgba(59, 130, 246, 0.5);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f19; }
+    ::-webkit-scrollbar-thumb { background: #232d42; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen pb-28 overflow-x-hidden">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[10000] hidden px-5 py-3 rounded-2xl border border-violet-500/40 bg-[#131a29]/95 backdrop-blur-md text-sm font-medium text-white shadow-2xl transition-all duration-300 flex items-center gap-2 max-w-[90vw]">
+    <span id="toast-icon">✨</span>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- Header & Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-[#232d42]">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigate('home')">
+        <div class="w-9 h-9 rounded-xl gradient-accent flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-none">MPSI <span class="gradient-text">Révision</span></h1>
+          <p class="text-[11px] text-slate-400 font-medium mt-0.5">1ère année prépa</p>
+        </div>
+      </div>
+
+      <!-- Desktop/Tablet Nav Tabs -->
+      <nav class="hidden sm:flex items-center gap-1 bg-[#131a29] p-1 rounded-xl border border-[#232d42]">
+        <button onclick="navigate('home')" id="nav-top-home" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Accueil</button>
+        <button onclick="navigate('today')" id="nav-top-today" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Aujourd'hui</button>
+        <button onclick="navigate('planning')" id="nav-top-planning" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">Planning</button>
+      </nav>
+
+      <!-- Theme Toggle Button -->
+      <button
+        onclick="toggleTheme()"
+        id="theme-toggle-btn"
+        class="inline-flex items-center gap-1.5 bg-[#131a29] hover:bg-[#1a2338] border border-[#232d42] text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl transition-all shadow-sm shrink-0"
+        title="Basculer entre mode clair et mode sombre"
+      >
+        <span>🌓</span>
+        <span id="theme-toggle-label">Thème</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 pt-5">
+
+    <!-- VIEW: HOME ("Accueil") -->
+    <section id="view-home" class="animate-fade-in">
+      <!-- AI Search Bar -->
+      <div class="bg-[#131a29] border border-[#232d42] rounded-2xl p-4 sm:p-5 mb-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-36 h-36 bg-violet-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <label for="ai-input-home" class="block text-sm font-semibold text-slate-200 mb-2 flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg gradient-accent text-xs">✨</span>
+          Générer avec l'IA (Fiche + Formules + Quiz de 20 questions)
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <select
+            id="ai-subject-home"
+            class="bg-[#0b0f19] border border-[#232d42] focus:border-violet-500 rounded-xl px-3.5 py-3.5 text-sm text-white outline-none transition-all sm:w-52 shrink-0"
+            title="Choisir la matière (optionnel)"
+          >
+            <option value="">Détection auto</option>
+          </select>
+          <textarea
+            id="ai-input-home"
+            rows="2"
+            placeholder="Colle ton chapitre ou ton cours ici... Ex : Pointeurs, Circuits RLC, Espaces vectoriels"
+            class="w-full bg-[#0b0f19] border border-[#232d42] focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all resize-y min-h-[52px] max-h-48"
+          ></textarea>
+          <button
+            onclick="startAIGeneration('ai-input-home', 'ai-subject-home')"
+            class="gradient-accent hover:opacity-95 active:scale-[0.98] text-white font-bold px-6 py-3.5 rounded-xl text-sm shadow-lg transition-all flex items-center justify-center gap-2 shrink-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            Générer
+          </button>
+        </div>
+      </div>
+
+      <!-- Subjects Header -->
+      <div class="flex items-center justify-between mb-3.5">
+        <h2 class="text-lg font-bold text-white">Mes matières <span class="text-xs font-normal text-slate-400 ml-1">(11)</span></h2>
+        <span id="overall-progress-label" class="text-xs font-semibold text-violet-400 bg-violet-500/10 border border-violet-500/20 px-2.5 py-1 rounded-full">0% global</span>
+      </div>
+
+      <!-- Subjects Grid (11 matières) -->
+      <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- VIEW: SUBJECT DETAIL -->
+    <section id="view-subject" class="hidden animate-fade-in">
+      <button onclick="navigate('home')" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-white mb-4 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        Retour aux matières
+      </button>
+
+      <div id="subject-header-card" class="bg-[#131a29] border border-[#232d42] rounded-2xl p-4 sm:p-5 mb-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- 3 Tabs: Fiches, Quiz, Formules -->
+      <div class="flex gap-2 bg-[#131a29] p-1.5 rounded-2xl border border-[#232d42] mb-5">
+        <button onclick="switchSubjectTab('fiches')" id="tab-fiches" class="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all">Fiches</button>
+        <button onclick="switchSubjectTab('quiz')" id="tab-quiz" class="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all">Quiz</button>
+        <button onclick="switchSubjectTab('formules')" id="tab-formules" class="flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all">Formules</button>
+      </div>
+
+      <!-- Tab Content -->
+      <div id="subject-tab-content" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- VIEW: À RÉVISER AUJOURD'HUI -->
+    <section id="view-today" class="hidden animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-xl font-extrabold text-white">À réviser aujourd'hui</h2>
+          <p class="text-sm text-slate-400">3 fiches tirées au hasard pour booster ta mémoire.</p>
+        </div>
+        <button onclick="renderTodayView(true)" class="inline-flex items-center justify-center gap-2 bg-[#131a29] hover:bg-[#1a2338] border border-[#232d42] text-sm font-semibold text-white px-4 py-2.5 rounded-xl transition-all">
+          <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Tirer 3 autres fiches
+        </button>
+      </div>
+
+      <div id="today-fiches-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- VIEW: PLANNING -->
+    <section id="view-planning" class="hidden animate-fade-in">
+      <div class="mb-5">
+        <h2 class="text-xl font-extrabold text-white">Planning des Colles & DS</h2>
+        <p class="text-sm text-slate-400">Garde une longueur d'avance sur tes échéances.</p>
+      </div>
+
+      <!-- Add Planning Form -->
+      <form onsubmit="addPlanningItem(event)" class="bg-[#131a29] border border-[#232d42] rounded-2xl p-4 sm:p-5 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <select id="plan-type" class="bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-500">
+          <option value="Colle">Colle</option>
+          <option value="DS">DS (Devoir Surveillé)</option>
+        </select>
+        <select id="plan-subject" class="bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-500">
+          <!-- Populated by JS -->
+        </select>
+        <input id="plan-date" type="date" required class="bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-500" />
+        <input id="plan-topic" type="text" required placeholder="Ex: Espaces vectoriels, Pointeurs..." class="bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500 sm:col-span-2 lg:col-span-3" />
+        <button type="submit" class="gradient-accent hover:opacity-95 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-lg transition-all">
+          + Ajouter au planning
+        </button>
+      </form>
+
+      <!-- Planning List -->
+      <div id="planning-list" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-t border-[#232d42] px-4 py-2 flex items-center justify-around">
+    <button onclick="navigate('home')" id="nav-bot-home" class="flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl text-xs font-semibold transition-all">
+      <span class="text-base leading-none">🏠</span>
+      Accueil
+    </button>
+    <button onclick="navigate('today')" id="nav-bot-today" class="flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl text-xs font-semibold transition-all">
+      <span class="text-base leading-none">📌</span>
+      Aujourd'hui
+    </button>
+    <button onclick="navigate('planning')" id="nav-bot-planning" class="flex flex-col items-center gap-0.5 py-1 px-4 rounded-xl text-xs font-semibold transition-all">
+      <span class="text-base leading-none">🗓️</span>
+      Planning
+    </button>
+  </nav>
+
+  <!-- ALWAYS-VISIBLE FLOATING ACTION BUTTON (GROS BOUTON +) -->
+  <div id="fab-backdrop" onclick="toggleFABMenu(false)" class="hidden fixed inset-0 bg-black/50 backdrop-blur-[2px] z-[9990]"></div>
+
+  <div class="fixed bottom-20 sm:bottom-6 right-5 sm:right-6 z-[9999] flex flex-col items-end gap-3">
+    <!-- Speed Dial Menu -->
+    <div id="fab-menu" class="hidden flex-col items-end gap-2.5 mb-1">
+      <button onclick="openManualQuizModal()" class="flex items-center gap-3 bg-[#131a29] hover:bg-[#1a2338] border border-[#232d42] text-white text-sm font-semibold pl-4 pr-3 py-2.5 rounded-2xl shadow-xl transition-all">
+        <span>Ajouter un Quiz</span>
+        <span class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">❓</span>
+      </button>
+      <button onclick="openManualFormulaModal()" class="flex items-center gap-3 bg-[#131a29] hover:bg-[#1a2338] border border-[#232d42] text-white text-sm font-semibold pl-4 pr-3 py-2.5 rounded-2xl shadow-xl transition-all">
+        <span>Ajouter une Formule</span>
+        <span class="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center">📐</span>
+      </button>
+      <button onclick="openManualFicheModal()" class="flex items-center gap-3 bg-[#131a29] hover:bg-[#1a2338] border border-[#232d42] text-white text-sm font-semibold pl-4 pr-3 py-2.5 rounded-2xl shadow-xl transition-all">
+        <span>Ajouter une Fiche manuellement</span>
+        <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center">📝</span>
+      </button>
+      <button onclick="openAIGenModal()" class="flex items-center gap-3 bg-[#131a29] hover:bg-[#1a2338] border border-violet-500/40 text-white text-sm font-semibold pl-4 pr-3 py-2.5 rounded-2xl shadow-xl transition-all">
+        <span>Générer avec l'IA</span>
+        <span class="w-9 h-9 rounded-xl gradient-accent text-white flex items-center justify-center">✨</span>
+      </button>
+    </div>
+
+    <!-- Main FAB -->
+    <button
+      id="fab-main"
+      onclick="toggleFABMenu()"
+      aria-label="Ouvrir le menu d'ajout"
+      class="w-16 h-16 rounded-full gradient-accent fab-glow text-white flex items-center justify-center transition-transform duration-200 active:scale-95"
+    >
+      <svg id="fab-icon" class="w-8 h-8 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- MODAL: AI LOADING -->
+  <div id="modal-ai-loading" class="hidden fixed inset-0 z-[10001] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#131a29] border border-[#232d42] rounded-3xl p-7 max-w-sm w-full text-center shadow-2xl">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl gradient-accent flex items-center justify-center animate-pulse">
+        <svg class="w-8 h-8 text-white animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-white mb-1">Génération en cours...</h3>
+      <p class="text-sm text-slate-400">L'IA crée ta fiche complète, les formules clés et un quiz de <span class="text-violet-400 font-semibold">20 questions</span>.</p>
+    </div>
+  </div>
+
+  <!-- MODAL: AI GENERATOR INPUT (from FAB) -->
+  <div id="modal-ai-input" class="hidden fixed inset-0 z-[10001] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#131a29] border border-[#232d42] rounded-3xl p-6 max-w-lg w-full shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">✨ Générer avec l'IA</h3>
+        <button onclick="closeModal('modal-ai-input')" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <p class="text-sm text-slate-400 mb-3">Indique ton chapitre ou colle ton programme. L'IA génère automatiquement une fiche, des formules et un quiz de 20 questions.</p>
+      <select id="ai-subject-modal" class="w-full bg-[#0b0f19] border border-[#232d42] focus:border-violet-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none mb-3">
+        <option value="">Détection automatique</option>
+      </select>
+      <textarea id="ai-input-modal" rows="3" placeholder="Ex : Suites numériques et convergence" class="w-full bg-[#0b0f19] border border-[#232d42] focus:border-violet-500 rounded-xl p-3.5 text-sm text-white placeholder-slate-500 outline-none mb-4"></textarea>
+      <div class="flex gap-2 justify-end">
+        <button onclick="closeModal('modal-ai-input')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-[#1a2338]">Annuler</button>
+        <button onclick="closeModal('modal-ai-input'); startAIGeneration('ai-input-modal', 'ai-subject-modal')" class="gradient-accent px-5 py-2.5 rounded-xl text-sm font-bold text-white shadow-lg">Générer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AI PREVIEW & SAVE -->
+  <div id="modal-ai-preview" class="hidden fixed inset-0 z-[10001] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#131a29] border border-[#232d42] rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-[#232d42] flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-violet-400">Résultat généré par l'IA</span>
+          <h3 id="preview-title" class="text-lg font-extrabold text-white mt-0.5">Titre du chapitre</h3>
+        </div>
+        <button onclick="closeModal('modal-ai-preview')" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+
+      <div id="preview-body" class="p-5 overflow-y-auto space-y-5 flex-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="p-4 sm:p-5 border-t border-[#232d42] bg-[#0b0f19]/60 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <select id="preview-subject-select" onchange="onPreviewSubjectChange()" class="bg-[#131a29] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-500 flex-1">
+          <!-- Populated by JS -->
+        </select>
+        <button onclick="launchPreviewQuizNow()" class="bg-[#1a2338] hover:bg-[#232d42] border border-violet-500/40 text-violet-300 font-bold px-4 py-2.5 rounded-xl text-sm transition-all">
+          Lancer le quiz maintenant
+        </button>
+        <button onclick="saveAIGeneratedContent()" class="gradient-accent hover:opacity-95 text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow-lg transition-all">
+          Sauvegarder dans la matière
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: READ FICHE (used by Today view & full view) -->
+  <div id="modal-read-fiche" class="hidden fixed inset-0 z-[10001] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#131a29] border border-[#232d42] rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-[#232d42] flex items-center justify-between gap-2">
+        <div>
+          <span id="read-fiche-subject" class="text-xs font-bold text-violet-400 uppercase tracking-wider">Matière</span>
+          <h3 id="read-fiche-title" class="text-lg font-extrabold text-white mt-0.5">Titre</h3>
+        </div>
+        <button onclick="closeModal('modal-read-fiche')" class="text-slate-400 hover:text-white text-2xl leading-none">&times;</button>
+      </div>
+      <div id="read-fiche-body" class="p-5 overflow-y-auto space-y-4 flex-1 text-sm text-slate-200 leading-relaxed"></div>
+      <div class="p-4 border-t border-[#232d42] flex justify-between items-center bg-[#0b0f19]/60">
+        <button id="read-fiche-toggle-btn" class="px-4 py-2 rounded-xl text-sm font-semibold border transition-all"></button>
+        <button onclick="closeModal('modal-read-fiche')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#1a2338] text-white">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANUAL FICHE -->
+  <div id="modal-manual-fiche" class="hidden fixed inset-0 z-[10001] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <form onsubmit="saveManualFiche(event)" class="bg-[#131a29] border border-[#232d42] rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">📝 Ajouter une Fiche</h3>
+        <button type="button" onclick="closeModal('modal-manual-fiche')" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <select id="mf-subject" required class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-500"></select>
+      <input id="mf-title" type="text" required placeholder="Titre de la fiche" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500" />
+      <textarea id="mf-summary" rows="2" placeholder="Résumé / Idée générale" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500"></textarea>
+      <textarea id="mf-defs" rows="2" placeholder="Définitions (une par ligne)" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500"></textarea>
+      <textarea id="mf-theorems" rows="2" placeholder="Théorèmes / Propriétés (un par ligne)" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500"></textarea>
+      <textarea id="mf-examples" rows="2" placeholder="Exemples (un par ligne)" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500"></textarea>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('modal-manual-fiche')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-[#1a2338]">Annuler</button>
+        <button type="submit" class="gradient-accent px-5 py-2.5 rounded-xl text-sm font-bold text-white shadow-lg">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: MANUAL FORMULA -->
+  <div id="modal-manual-formula" class="hidden fixed inset-0 z-[10001] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <form onsubmit="saveManualFormula(event)" class="bg-[#131a29] border border-[#232d42] rounded-3xl p-5 sm:p-6 max-w-lg w-full shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">📐 Ajouter une Formule</h3>
+        <button type="button" onclick="closeModal('modal-manual-formula')" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <select id="mform-subject" required class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-500"></select>
+      <input id="mform-name" type="text" required placeholder="Nom de la formule (ex: Formule du binôme)" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500" />
+      <input id="mform-expr" type="text" required placeholder="Expression / Syntaxe C" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm font-mono text-violet-300 placeholder-slate-500 outline-none focus:border-violet-500" />
+      <textarea id="mform-expl" rows="2" placeholder="Explication courte" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500"></textarea>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('modal-manual-formula')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-[#1a2338]">Annuler</button>
+        <button type="submit" class="gradient-accent px-5 py-2.5 rounded-xl text-sm font-bold text-white shadow-lg">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: MANUAL QUIZ -->
+  <div id="modal-manual-quiz" class="hidden fixed inset-0 z-[10001] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <form onsubmit="saveManualQuiz(event)" class="bg-[#131a29] border border-[#232d42] rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-white">❓ Ajouter une Question de Quiz</h3>
+        <button type="button" onclick="closeModal('modal-manual-quiz')" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <select id="mq-subject" required class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-500"></select>
+      <input id="mq-title" type="text" required placeholder="Titre du quiz (ex: Quiz sur les boucles C)" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500" />
+      <input id="mq-question" type="text" required placeholder="La question" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <input id="mq-opt0" type="text" required placeholder="Réponse A" class="bg-[#0b0f19] border border-[#232d42] rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500" />
+        <input id="mq-opt1" type="text" required placeholder="Réponse B" class="bg-[#0b0f19] border border-[#232d42] rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500" />
+        <input id="mq-opt2" type="text" required placeholder="Réponse C" class="bg-[#0b0f19] border border-[#232d42] rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500" />
+        <input id="mq-opt3" type="text" required placeholder="Réponse D" class="bg-[#0b0f19] border border-[#232d42] rounded-xl px-3 py-2 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500" />
+      </div>
+      <select id="mq-correct" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-500">
+        <option value="0">Bonne réponse : A</option>
+        <option value="1">Bonne réponse : B</option>
+        <option value="2">Bonne réponse : C</option>
+        <option value="3">Bonne réponse : D</option>
+      </select>
+      <input id="mq-expl" type="text" placeholder="Explication de la correction" class="w-full bg-[#0b0f19] border border-[#232d42] rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-violet-500" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('modal-manual-quiz')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-[#1a2338]">Annuler</button>
+        <button type="submit" class="gradient-accent px-5 py-2.5 rounded-xl text-sm font-bold text-white shadow-lg">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 11 SUBJECTS (with SI added!)
+    // =========================================================================
+    const SUBJECTS = [
+      { id: 'algebre', name: 'Algèbre', icon: '∑', color: 'from-violet-600 to-indigo-600', subtitle: 'Espaces vectoriels, matrices, polynômes...' },
+      { id: 'analyse', name: 'Analyse', icon: '∫', color: 'from-blue-600 to-cyan-600', subtitle: 'Suites, limites, dérivées, intégrales...' },
+      { id: 'electrocinetique', name: 'Électrocinétique', icon: '⚡', color: 'from-amber-500 to-orange-600', subtitle: 'Circuits, lois de Kirchhoff, ARQS...' },
+      { id: 'mecanique', name: 'Mécanique du point', icon: '🚀', color: 'from-rose-500 to-pink-600', subtitle: 'Cinématique, dynamique, énergie...' },
+      { id: 'si', name: 'Sciences de l\'Ingénieur (SI)', icon: '⚙️', color: 'from-cyan-600 to-blue-700', subtitle: 'Asservissement, cinématique, statique, logique...' },
+      { id: 'info-c', name: 'Informatique - Langage C', icon: 'C', color: 'from-emerald-500 to-teal-600', subtitle: 'Langage C uniquement : variables, boucles, conditions, fonctions, tableaux, pointeurs, structures' },
+      { id: 'anglais', name: 'Anglais', icon: '🇬🇧', color: 'from-sky-500 to-blue-600', subtitle: 'Vocabulaire, grammaire, thèmes & versions' },
+      { id: 'espagnol', name: 'Espagnol', icon: '🇪🇸', color: 'from-red-500 to-amber-500', subtitle: 'Compréhension, expression, civilisation' },
+      { id: 'allemand', name: 'Allemand', icon: '🇩🇪', color: 'from-yellow-500 to-amber-600', subtitle: 'Grammaire, lexique, synthèse' },
+      { id: 'teeo', name: 'TEEO', icon: '🎙️', color: 'from-purple-500 to-fuchsia-600', subtitle: 'Techniques d’Expression Écrite et Orale' },
+      { id: 'comm-emploi', name: 'Communication et Emploi', icon: '💼', color: 'from-slate-500 to-zinc-600', subtitle: 'CV, entretiens, expression pro' },
+    ];
+
+    const STORAGE_KEY = 'mpsi_revision_data_v1';
+    const THEME_KEY = 'mpsi_revision_theme_v1';
+
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      if (theme === 'light') {
+        html.classList.remove('dark');
+      } else {
+        html.classList.add('dark');
+      }
+      const label = document.getElementById('theme-toggle-label');
+      if (label) label.textContent = theme === 'light' ? 'Sombre' : 'Thème';
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const next = isDark ? 'light' : 'dark';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+      showToast(next === 'light' ? 'Mode clair activé' : 'Mode sombre activé', next === 'light' ? '☀️' : '🌙');
+    }
+
+    // =========================================================================
+    // 2. INITIAL SAMPLE DATA (Rich, including a 20-question quiz!)
+    // =========================================================================
+    function createSampleData() {
+      return {
+        fiches: [
+          {
+            id: 'f-c-1',
+            subjectId: 'info-c',
+            title: 'Pointeurs et Tableaux en Langage C',
+            summary: 'Un pointeur est une variable qui stocke l’adresse mémoire d’une autre variable. En C, le nom d’un tableau agit comme un pointeur constant vers son premier élément.',
+            definitions: [
+              'Pointeur (type *p) : variable contenant une adresse mémoire.',
+              'Opérateur & : renvoie l’adresse d’une variable.',
+              'Opérateur * (déréférencement) : accède à la valeur située à l’adresse pointée.',
+              'NULL : constante représentant un pointeur qui ne pointe vers aucune adresse valide.'
+            ],
+            theorems: [
+              'Pour un tableau tab, tab[i] est strictement équivalent à *(tab + i).',
+              'L’arithmétique des pointeurs tient compte de la taille du type : p + 1 avance de sizeof(*p) octets.',
+              'Passer un pointeur à une fonction permet de modifier la variable originale (passage par adresse).'
+            ],
+            examples: [
+              'int x = 10; int *p = &x; *p = 25; // x vaut maintenant 25',
+              'int t[3] = {1, 2, 3}; printf("%d", *(t + 1)); // affiche 2',
+              'void echanger(int *a, int *b) { int tmp = *a; *a = *b; *b = tmp; }'
+            ],
+            reviewed: false,
+            createdAt: Date.now() - 86400000
+          },
+          {
+            id: 'f-alg-1',
+            subjectId: 'algebre',
+            title: 'Espaces Vectoriels & Sous-espaces',
+            summary: 'Un K-espace vectoriel est un ensemble muni d’une addition et d’une multiplication par un scalaire vérifiant 8 axiomes. En pratique, on montre souvent qu’un ensemble est un sous-espace vectoriel (sev).',
+            definitions: [
+              'Combinaison linéaire : vecteur de la forme λ₁v₁ + λ₂v₂ + ... + λₙvₙ.',
+              'Famille libre : la seule combinaison linéaire nulle a tous ses scalaires nuls.',
+              'Base : famille à la fois libre et génératrice.',
+              'Dimension : cardinal commun de toutes les bases (noté dim E).'
+            ],
+            theorems: [
+              'Caractérisation d’un sev : F ⊂ E est un sev si F ≠ ∅ (souvent 0 ∈ F) et ∀x,y ∈ F, ∀λ ∈ K, λx + y ∈ F.',
+              'Théorème de la dimension : si dim E = n, toute famille libre de n vecteurs est une base.',
+              'Formule de Grassmann : dim(F + G) = dim F + dim G - dim(F ∩ G).'
+            ],
+            examples: [
+              'F = {(x, y, z) ∈ ℝ³ | x + y - z = 0} est un sev de ℝ³ de dimension 2.',
+              'La famille ((1,0), (0,1)) est la base canonique de ℝ².'
+            ],
+            reviewed: true,
+            createdAt: Date.now() - 172800000
+          },
+          {
+            id: 'f-ana-1',
+            subjectId: 'analyse',
+            title: 'Suites numériques & Convergence',
+            summary: 'Étudier une suite réelle consiste à déterminer son comportement lorsque n tend vers +∞ (convergence, divergence, limites).',
+            definitions: [
+              'Suite convergente : il existe l ∈ ℝ tel que ∀ε > 0, ∃N ∈ ℕ, ∀n ≥ N, |uₙ - l| ≤ ε.',
+              'Suite bornée : majorée et minorée.',
+              'Suites adjacentes : l’une croissante, l’autre décroissante, et leur différence tend vers 0.'
+            ],
+            theorems: [
+              'Théorème de la limite monotone : toute suite croissante majorée converge.',
+              'Théorème des gendarmes : si vₙ ≤ uₙ ≤ wₙ et lim vₙ = lim wₙ = l, alors lim uₙ = l.',
+              'Deux suites adjacentes convergent vers la même limite.'
+            ],
+            examples: [
+              'uₙ = sin(n) / n converge vers 0 par le théorème des gendarmes.',
+              'uₙ = 1/n est décroissante minorée par 0, donc converge.'
+            ],
+            reviewed: false,
+            createdAt: Date.now() - 259200000
+          }
+        ],
+        formulas: [
+          { id: 'fm-c-1', subjectId: 'info-c', name: 'Déclaration d’un pointeur', expression: 'int *p = &x;', explanation: 'p stocke l’adresse mémoire de l’entier x.', reviewed: false },
+          { id: 'fm-c-2', subjectId: 'info-c', name: 'Accès tableau par pointeur', expression: '*(tab + i) == tab[i]', explanation: 'Équivalence directe entre pointeurs et indices.', reviewed: true },
+          { id: 'fm-c-3', subjectId: 'info-c', name: 'Définition d’une structure', expression: 'typedef struct { int x; int y; } Point;', explanation: 'Crée un nouveau type regroupant plusieurs champs.', reviewed: false },
+          { id: 'fm-alg-1', subjectId: 'algebre', name: 'Formule de Grassmann', expression: 'dim(F + G) = dim F + dim G - dim(F ∩ G)', explanation: 'Relie les dimensions de la somme et de l’intersection.', reviewed: false },
+          { id: 'fm-ana-1', subjectId: 'analyse', name: 'Somme géométrique', expression: '∑(k=0 à n) q^k = (1 - q^(n+1)) / (1 - q)', explanation: 'Valable pour tout q ≠ 1.', reviewed: false }
+        ],
+        quizzes: [
+          {
+            id: 'q-c-1',
+            subjectId: 'info-c',
+            title: 'Langage C : Variables, Boucles, Tableaux & Pointeurs',
+            questions: [
+              { q: 'Quel opérateur permet d’obtenir l’adresse mémoire d’une variable x en C ?', options: ['*', '&', '->', '%'], correct: 1, expl: 'L’opérateur & (esperluette) renvoie l’adresse d’une variable.' },
+              { q: 'Quelle boucle s’exécute toujours au moins une fois ?', options: ['for', 'while', 'do...while', 'repeat'], correct: 2, expl: 'do...while évalue la condition après la première exécution du bloc.' },
+              { q: 'Comment déclare-t-on un pointeur vers un entier en C ?', options: ['int p*;', 'int *p;', 'ptr int p;', 'int &p;'], correct: 1, expl: 'La syntaxe standard est int *p;.' },
+              { q: 'Quelle est l’indice du premier élément d’un tableau de taille N en C ?', options: ['1', '0', '-1', 'N'], correct: 1, expl: 'Les tableaux en C sont indexés à partir de 0.' },
+              { q: 'Que signifie l’opérateur -> avec une structure ?', options: ['Décalage binaire', 'Accès à un champ via un pointeur', 'Comparaison', 'Affectation'], correct: 1, expl: 'p->x est équivalent à (*p).x.' },
+              { q: 'Quel format printf affiche un entier signé en décimal ?', options: ['%f', '%c', '%d', '%s'], correct: 2, expl: '%d (ou %i) correspond à un int.' },
+              { q: 'Que renvoie l’expression sizeof(char) en C ?', options: ['0', '1', '2', '4'], correct: 1, expl: 'Par définition du standard C, sizeof(char) vaut toujours 1 octet.' },
+              { q: 'Comment compare-t-on l’égalité de deux entiers a et b ?', options: ['a = b', 'a == b', 'a === b', 'eq(a,b)'], correct: 1, expl: '== teste l’égalité tandis que = effectue une affectation.' },
+              { q: 'Quel mot-clé permet de sortir immédiatement d’une boucle ?', options: ['continue', 'stop', 'break', 'exit'], correct: 2, expl: 'break interrompt la boucle englobante.' },
+              { q: 'Quelle constante représente un pointeur invalide / vide ?', options: ['VOID', 'EMPTY', 'NULL', 'NONE'], correct: 2, expl: 'NULL est défini dans <stddef.h> et <stdio.h>.' },
+              { q: 'À quoi équivaut tab[3] en arithmétique des pointeurs ?', options: ['*tab + 3', '*(tab + 3)', '&tab + 3', 'tab + 3'], correct: 1, expl: 'tab[i] est défini comme *(tab + i).' },
+              { q: 'Quel mot-clé crée un alias de type pour une structure ?', options: ['define', 'alias', 'typedef', 'type'], correct: 2, expl: 'typedef permet de simplifier l’écriture des types.' },
+              { q: 'Dans une fonction, quel type de retour indique qu’elle ne renvoie rien ?', options: ['null', 'int', 'void', 'empty'], correct: 2, expl: 'void indique l’absence de valeur de retour.' },
+              { q: 'Quelle instruction passe directement à l’itération suivante d’une boucle ?', options: ['break', 'continue', 'next', 'skip'], correct: 1, expl: 'continue saute le reste du corps de la boucle.' },
+              { q: 'Quel opérateur représente le ET logique en C ?', options: ['&', '&&', 'AND', '||'], correct: 1, expl: '&& est le ET logique, tandis que & est le ET bit à bit.' },
+              { q: 'Quel caractère termine une chaîne de caractères en C ?', options: ["'\\n'", "'\\0'", "' '", 'EOF'], correct: 1, expl: "Le caractère nul '\\0' marque la fin d’une chaîne." },
+              { q: 'Que fait l’opérateur % en C ?', options: ['Division réelle', 'Pourcentage', 'Modulo (reste)', 'Exposant'], correct: 2, expl: 'a % b donne le reste de la division euclidienne.' },
+              { q: 'Si p est un int* (int sur 4 octets), de combien d’octets avance p + 1 ?', options: ['1', '2', '4', '8'], correct: 2, expl: 'p + 1 avance de sizeof(*p), soit 4 octets.' },
+              { q: 'Comment déclare-t-on une variable entière non signée ?', options: ['positive int x;', 'unsigned int x;', 'uint x;', 'int+ x;'], correct: 1, expl: 'Le qualificateur unsigned supprime le bit de signe.' },
+              { q: 'Quelle est la portée d’une variable déclarée à l’intérieur d’une fonction ?', options: ['Globale', 'Locale à la fonction', 'Locale au fichier', 'Persistante'], correct: 1, expl: 'Une variable locale n’est accessible que dans le bloc où elle est déclarée.' }
+            ]
+          }
+        ],
+        planning: [
+          { id: 'p-1', type: 'Colle', subjectId: 'algebre', date: '2026-12-28', topic: 'Espaces vectoriels & Applications linéaires', done: false },
+          { id: 'p-2', type: 'DS', subjectId: 'info-c', date: '2027-01-05', topic: 'Pointeurs, tableaux et structures en C', done: false }
+        ]
+      };
+    }
+
+    let appData = loadData();
+    let currentView = 'home';
+    let currentSubjectId = null;
+    let currentSubjectTab = 'fiches';
+    let fabOpen = false;
+    let pendingAIData = null;
+    let pendingAITopic = '';
+    let todaySampleIds = [];
+
+    // Quiz Player State
+    let activeQuizState = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const seed = createSampleData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    // =========================================================================
+    // 3. UI HELPERS (Toast, Modals, Navigation)
+    // =========================================================================
+    function showToast(msg, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function toggleFABMenu(forceState) {
+      fabOpen = typeof forceState === 'boolean' ? forceState : !fabOpen;
+      const menu = document.getElementById('fab-menu');
+      const backdrop = document.getElementById('fab-backdrop');
+      const icon = document.getElementById('fab-icon');
+      if (fabOpen) {
+        menu.classList.remove('hidden');
+        menu.classList.add('flex');
+        backdrop.classList.remove('hidden');
+        icon.style.transform = 'rotate(45deg)';
+      } else {
+        menu.classList.add('hidden');
+        menu.classList.remove('flex');
+        backdrop.classList.add('hidden');
+        icon.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function populateSubjectSelects() {
+      const ids = ['preview-subject-select', 'plan-subject', 'mf-subject', 'mform-subject', 'mq-subject'];
+      const optionsHtml = SUBJECTS.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = optionsHtml;
+          if (currentSubjectId) el.value = currentSubjectId;
+        }
+      });
+
+      const autoIds = ['ai-subject-home', 'ai-subject-modal'];
+      const autoOptionsHtml = `<option value="">Détection auto</option>` + optionsHtml;
+      autoIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          const prev = el.value;
+          el.innerHTML = autoOptionsHtml;
+          el.value = prev || '';
+        }
+      });
+    }
+
+    function navigate(view, subjectId = null) {
+      currentView = view;
+      activeQuizState = null;
+      if (subjectId) currentSubjectId = subjectId;
+
+      ['home', 'subject', 'today', 'planning'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+
+      // Highlight top nav
+      ['home', 'today', 'planning'].forEach(v => {
+        const topBtn = document.getElementById(`nav-top-${v}`);
+        const botBtn = document.getElementById(`nav-bot-${v}`);
+        const isActive = (v === view) || (view === 'subject' && v === 'home');
+        if (topBtn) {
+          topBtn.className = isActive
+            ? 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold gradient-accent text-white shadow'
+            : 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold text-slate-400 hover:text-white transition-all';
+        }
+        if (botBtn) {
+          botBtn.className = isActive
+            ? 'flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-xs font-semibold text-violet-400'
+            : 'flex flex-col items-center gap-1 py-1 px-4 rounded-xl text-xs font-semibold text-slate-500';
+        }
+      });
+
+      if (view === 'home') renderHome();
+      if (view === 'subject') renderSubjectDetail();
+      if (view === 'today') renderTodayView(false);
+      if (view === 'planning') renderPlanning();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getSubjectProgress(subjectId) {
+      const fiches = appData.fiches.filter(f => f.subjectId === subjectId);
+      const formulas = appData.formulas.filter(f => f.subjectId === subjectId);
+      const quizzes = appData.quizzes.filter(q => q.subjectId === subjectId);
+
+      const total = fiches.length + formulas.length;
+      const done = fiches.filter(f => f.reviewed).length + formulas.filter(f => f.reviewed).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      return { fichesCount: fiches.length, formulasCount: formulas.length, quizzesCount: quizzes.length, pct, done, total };
+    }
+
+    // =========================================================================
+    // 4. RENDER: HOME
+    // =========================================================================
+    function renderHome() {
+      const grid = document.getElementById('subjects-grid');
+      let totalItems = 0, totalDone = 0;
+
+      grid.innerHTML = SUBJECTS.map(s => {
+        const stats = getSubjectProgress(s.id);
+        totalItems += stats.total;
+        totalDone += stats.done;
+        const isInfo = s.id === 'info-c';
+
+        return `
+          <div onclick="navigate('subject', '${s.id}')" class="group cursor-pointer bg-[#131a29] hover:bg-[#1a2338] border border-[#232d42] hover:border-violet-500/40 rounded-2xl p-4 transition-all duration-200 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center text-white font-extrabold text-lg shadow-lg shrink-0">
+                  ${s.icon}
+                </div>
+                <span class="text-xs font-bold ${stats.pct === 100 && stats.total > 0 ? 'text-emerald-400 bg-emerald-500/10' : 'text-violet-300 bg-violet-500/10'} px-2 py-0.5 rounded-full">
+                  ${stats.pct}%
+                </span>
+              </div>
+              <h3 class="text-base font-bold text-white group-hover:text-violet-300 transition-colors leading-snug">${s.name}</h3>
+              <p class="text-xs ${isInfo ? 'text-emerald-400/90 font-medium' : 'text-slate-400'} mt-1 line-clamp-2">${s.subtitle}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-[#232d42]/80">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-medium text-slate-400 mb-2">
+                <span>${stats.pct} % maîtrisé</span>
+                <span>${stats.fichesCount}f • ${stats.quizzesCount}q • ${stats.formulasCount}fm</span>
+              </div>
+              <div class="w-full h-1.5 bg-[#0b0f19] rounded-full overflow-hidden">
+                <div class="h-full gradient-accent rounded-full transition-all duration-500" style="width: ${stats.pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const overallPct = totalItems === 0 ? 0 : Math.round((totalDone / totalItems) * 100);
+      document.getElementById('overall-progress-label').textContent = `${overallPct}% global`;
+    }
+
+    // =========================================================================
+    // 5. RENDER: SUBJECT DETAIL (Fiches, Quiz, Formules)
+    // =========================================================================
+    function renderSubjectDetail() {
+      const s = SUBJECTS.find(x => x.id === currentSubjectId);
+      if (!s) return navigate('home');
+      const stats = getSubjectProgress(s.id);
+
+      document.getElementById('subject-header-card').innerHTML = `
+        <div class="flex items-start gap-3.5 mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${s.color} flex items-center justify-center text-white font-extrabold text-xl shadow-lg shrink-0">
+            ${s.icon}
+          </div>
+          <div class="min-w-0 flex-1">
+            <h2 class="text-xl font-extrabold text-white leading-tight">${s.name}</h2>
+            <p class="text-xs text-slate-400 mt-1">${s.subtitle}</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span class="text-slate-400">Progression de révision</span>
+          <span class="text-violet-400">${stats.pct}%</span>
+        </div>
+        <div class="w-full h-2 bg-[#0b0f19] rounded-full overflow-hidden">
+          <div class="h-full gradient-accent rounded-full transition-all duration-500" style="width: ${stats.pct}%"></div>
+        </div>
+      `;
+
+      switchSubjectTab(currentSubjectTab);
+    }
+
+    function switchSubjectTab(tab) {
+      currentSubjectTab = tab;
+      activeQuizState = null;
+
+      ['fiches', 'quiz', 'formules'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        btn.className = t === tab
+          ? 'flex-1 py-2.5 rounded-xl text-sm font-bold gradient-accent text-white shadow transition-all'
+          : 'flex-1 py-2.5 rounded-xl text-sm font-semibold text-slate-400 hover:text-white transition-all';
+      });
+
+      const container = document.getElementById('subject-tab-content');
+      if (tab === 'fiches') renderFichesTab(container);
+      if (tab === 'quiz') renderQuizTab(container);
+      if (tab === 'formules') renderFormulesTab(container);
+    }
+
+    function renderFichesTab(container) {
+      const list = appData.fiches.filter(f => f.subjectId === currentSubjectId);
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-10 bg-[#131a29] border border-dashed border-[#232d42] rounded-2xl text-slate-400 text-sm">Aucune fiche pour le moment.<br/>Utilise la barre IA ou le bouton <b>+</b> pour en créer !</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(f => `
+        <div class="bg-[#131a29] border ${f.reviewed ? 'border-emerald-500/40' : 'border-[#232d42]'} rounded-2xl p-4 sm:p-5 transition-all">
+          <div class="flex items-start justify-between gap-3 mb-2">
+            <div>
+              <h3 class="text-base font-bold text-white">${escapeHtml(f.title)}</h3>
+              ${f.summary ? `<p class="text-xs text-slate-400 mt-1">${escapeHtml(f.summary)}</p>` : ''}
+            </div>
+            <button onclick="deleteFiche('${f.id}')" class="text-slate-500 hover:text-rose-400 p-1 text-lg leading-none" title="Supprimer">&times;</button>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-[#232d42]">
+            <button onclick="openReadFiche('${f.id}')" class="text-xs font-semibold text-violet-400 hover:text-violet-300">Lire la fiche complète →</button>
+            <button onclick="toggleFicheReviewed('${f.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${f.reviewed ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-[#0b0f19] text-slate-300 border border-[#232d42] hover:border-violet-500'}">
+              ${f.reviewed ? '✓ Maîtrisée' : 'Marquer maîtrisée'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFormulesTab(container) {
+      const list = appData.formulas.filter(f => f.subjectId === currentSubjectId);
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-10 bg-[#131a29] border border-dashed border-[#232d42] rounded-2xl text-slate-400 text-sm">Aucune formule enregistrée.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(f => `
+        <div class="bg-[#131a29] border ${f.reviewed ? 'border-emerald-500/40' : 'border-[#232d42]'} rounded-2xl p-4 flex flex-col gap-2">
+          <div class="flex items-start justify-between gap-2">
+            <h4 class="text-sm font-bold text-white">${escapeHtml(f.name)}</h4>
+            <button onclick="deleteFormula('${f.id}')" class="text-slate-500 hover:text-rose-400 text-lg leading-none">&times;</button>
+          </div>
+          <div class="bg-[#0b0f19] border border-[#232d42] rounded-xl p-3 font-mono text-sm text-violet-300 overflow-x-auto flex items-center justify-between gap-2">
+            <span>${escapeHtml(f.expression)}</span>
+            <button onclick="copyText(${JSON.stringify(f.expression)})" class="text-[11px] font-sans font-semibold text-slate-400 hover:text-white shrink-0 bg-[#131a29] px-2 py-1 rounded-lg border border-[#232d42]">Copier</button>
+          </div>
+          ${f.explanation ? `<p class="text-xs text-slate-400">${escapeHtml(f.explanation)}</p>` : ''}
+          <div class="flex justify-end pt-1">
+            <button onclick="toggleFormulaReviewed('${f.id}')" class="px-3 py-1 rounded-lg text-xs font-bold transition-all ${f.reviewed ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-[#0b0f19] text-slate-300 border border-[#232d42]'}">
+              ${f.reviewed ? '✓ Connue' : 'À apprendre'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderQuizTab(container) {
+      if (activeQuizState) {
+        renderQuizPlayer(container);
+        return;
+      }
+
+      const list = appData.quizzes.filter(q => q.subjectId === currentSubjectId);
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-10 bg-[#131a29] border border-dashed border-[#232d42] rounded-2xl text-slate-400 text-sm">Aucun quiz pour cette matière.<br/>Génère un quiz de 20 questions avec l'IA !</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(q => `
+        <div class="bg-[#131a29] border border-[#232d42] rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[11px] font-bold bg-violet-500/15 text-violet-300 px-2 py-0.5 rounded-full">${q.questions.length} questions</span>
+              ${typeof q.lastScore === 'number' ? `<span class="text-[11px] font-bold bg-emerald-500/15 text-emerald-400 px-2 py-0.5 rounded-full">Dernier score : ${q.lastScore}/${q.questions.length}</span>` : ''}
+            </div>
+            <h3 class="text-base font-bold text-white">${escapeHtml(q.title)}</h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="startQuiz('${q.id}', 'mcq')" class="gradient-accent hover:opacity-95 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow transition-all">QCM</button>
+            <button onclick="startQuiz('${q.id}', 'text')" class="bg-[#0b0f19] hover:bg-[#1a2338] border border-violet-500/40 text-violet-300 font-bold text-xs px-4 py-2.5 rounded-xl transition-all">Réponse libre</button>
+            <button onclick="deleteQuiz('${q.id}')" class="text-slate-500 hover:text-rose-400 p-2 text-lg leading-none">&times;</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function normalizeAnswer(str) {
+      return String(str ?? '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^\w\s&*><=+-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function isTypedAnswerCorrect(userText, expectedText) {
+      const u = normalizeAnswer(userText);
+      const e = normalizeAnswer(expectedText);
+      if (!u || !e) return false;
+      if (u === e) return true;
+      // Tolère les espaces retirés (ex: "int *p;" vs "int*p")
+      if (u.replace(/\s+/g, '') === e.replace(/\s+/g, '')) return true;
+      return false;
+    }
+
+    function startQuiz(quizId, mode = 'mcq') {
+      const quiz = appData.quizzes.find(q => q.id === quizId);
+      if (!quiz || !quiz.questions.length) return;
+      // Mélange aléatoirement les choix A/B/C/D de chaque question à chaque partie
+      quiz.questions.forEach(item => {
+        if (!Array.isArray(item.options) || item.options.length < 2) return;
+        const correctText = item.options[item.correct];
+        const shuffled = [...item.options];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        item.options = shuffled;
+        item.correct = shuffled.indexOf(correctText);
+      });
+      activeQuizState = {
+        quizId,
+        mode, // 'mcq' ou 'text'
+        index: 0,
+        answers: [],
+        typedAnswers: [],
+        finished: false
+      };
+      renderQuizPlayer(document.getElementById('subject-tab-content'));
+    }
+
+    function renderQuizPlayer(container) {
+      const quiz = appData.quizzes.find(q => q.id === activeQuizState.quizId);
+      if (!quiz) return;
+      const total = quiz.questions.length;
+      const isTextMode = activeQuizState.mode === 'text';
+
+      if (activeQuizState.finished) {
+        let score = 0;
+        quiz.questions.forEach((q, idx) => {
+          const ok = isTextMode
+            ? isTypedAnswerCorrect(activeQuizState.typedAnswers[idx], q.options[q.correct])
+            : activeQuizState.answers[idx] === q.correct;
+          if (ok) score++;
+        });
+        quiz.lastScore = score;
+        saveData();
+
+        container.innerHTML = `
+          <div class="bg-[#131a29] border border-[#232d42] rounded-3xl p-6 text-center mb-5">
+            <div class="text-4xl font-extrabold gradient-text mb-1">${score} / ${total}</div>
+            <p class="text-sm text-slate-300 font-medium mb-5">Quiz terminé (${isTextMode ? 'Réponse libre' : 'QCM'}) ! Consulte la correction ci-dessous.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="startQuiz('${quiz.id}', '${activeQuizState.mode}')" class="gradient-accent text-white font-bold px-5 py-2.5 rounded-xl text-sm">Recommencer</button>
+              <button onclick="startQuiz('${quiz.id}', '${isTextMode ? 'mcq' : 'text'}')" class="bg-[#1a2338] border border-violet-500/40 text-violet-300 font-bold px-5 py-2.5 rounded-xl text-sm">Passer en ${isTextMode ? 'QCM' : 'Réponse libre'}</button>
+              <button onclick="activeQuizState=null; renderQuizTab(document.getElementById('subject-tab-content'))" class="bg-[#0b0f19] border border-[#232d42] text-white font-semibold px-5 py-2.5 rounded-xl text-sm">Retour</button>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${quiz.questions.map((q, idx) => {
+              const userDisplay = isTextMode
+                ? (activeQuizState.typedAnswers[idx] || 'Aucune')
+                : (q.options[activeQuizState.answers[idx]] ?? 'Aucune');
+              const ok = isTextMode
+                ? isTypedAnswerCorrect(activeQuizState.typedAnswers[idx], q.options[q.correct])
+                : activeQuizState.answers[idx] === q.correct;
+              return `
+                <div class="bg-[#131a29] border ${ok ? 'border-emerald-500/40' : 'border-rose-500/40'} rounded-2xl p-4 text-sm">
+                  <div class="font-bold text-white mb-2">${idx + 1}. ${escapeHtml(q.q)}</div>
+                  <p class="text-xs ${ok ? 'text-emerald-400' : 'text-rose-400'}">Ta réponse : ${escapeHtml(userDisplay)}</p>
+                  ${!ok ? `<p class="text-xs text-emerald-400 mt-0.5">Bonne réponse : ${escapeHtml(q.options[q.correct])}</p>` : ''}
+                  ${q.expl ? `<p class="text-xs text-slate-400 mt-2 bg-[#0b0f19] p-2.5 rounded-xl">${escapeHtml(q.expl)}</p>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      const i = activeQuizState.index;
+      const item = quiz.questions[i];
+      const chosen = activeQuizState.answers[i];
+      const typed = activeQuizState.typedAnswers[i];
+      const hasAnswered = isTextMode ? (typeof typed === 'string') : (typeof chosen === 'number');
+      const isCorrect = isTextMode
+        ? isTypedAnswerCorrect(typed, item.options[item.correct])
+        : chosen === item.correct;
+      const pct = Math.round(((i + 1) / total) * 100);
+
+      container.innerHTML = `
+        <div class="bg-[#131a29] border border-[#232d42] rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-400 mb-2">
+            <span>Question ${i + 1} / ${total} • <span class="text-violet-400">${isTextMode ? 'Réponse libre' : 'QCM'}</span></span>
+            <div class="flex items-center gap-3">
+              <button onclick="activeQuizState.mode = '${isTextMode ? 'mcq' : 'text'}'; renderQuizPlayer(document.getElementById('subject-tab-content'))" class="text-violet-400 hover:text-violet-300 underline">
+                Mode ${isTextMode ? 'QCM' : 'Réponse libre'}
+              </button>
+              <button onclick="activeQuizState=null; renderQuizTab(document.getElementById('subject-tab-content'))" class="text-slate-400 hover:text-white">Quitter</button>
+            </div>
+          </div>
+          <div class="w-full h-1.5 bg-[#0b0f19] rounded-full overflow-hidden mb-5">
+            <div class="h-full gradient-accent transition-all duration-300" style="width:${pct}%"></div>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-bold text-white mb-4">${escapeHtml(item.q)}</h3>
+
+          ${isTextMode ? `
+            <form onsubmit="submitTypedQuizAnswer(event)" class="space-y-3">
+              <input
+                id="quiz-typed-input"
+                type="text"
+                ${hasAnswered ? 'disabled' : ''}
+                value="${hasAnswered ? escapeHtml(typed) : ''}"
+                placeholder="Tape ta réponse ici..."
+                autocomplete="off"
+                class="w-full bg-[#0b0f19] border ${hasAnswered ? (isCorrect ? 'border-emerald-500 text-emerald-300' : 'border-rose-500 text-rose-300') : 'border-[#232d42] focus:border-violet-500 text-white'} rounded-xl px-4 py-3 text-sm outline-none transition-all"
+              />
+              ${!hasAnswered ? `
+                <div class="flex justify-end">
+                  <button type="submit" class="gradient-accent text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow">Valider ma réponse</button>
+                </div>
+              ` : ''}
+            </form>
+          ` : `
+            <div class="space-y-2.5">
+              ${item.options.map((opt, optIdx) => {
+                let cls = 'bg-[#0b0f19] border-[#232d42] hover:border-violet-500 text-slate-200';
+                if (hasAnswered) {
+                  if (optIdx === item.correct) cls = 'bg-emerald-500/15 border-emerald-500 text-emerald-300';
+                  else if (optIdx === chosen) cls = 'bg-rose-500/15 border-rose-500 text-rose-300';
+                  else cls = 'bg-[#0b0f19] border-[#232d42] text-slate-500';
+                }
+                return `
+                  <button ${hasAnswered ? 'disabled' : ''} onclick="answerQuiz(${optIdx})" class="w-full text-left px-4 py-3 rounded-xl border text-sm font-medium transition-all flex items-center gap-3 ${cls}">
+                    <span class="w-6 h-6 rounded-lg bg-[#131a29] flex items-center justify-center text-xs font-bold shrink-0">${['A','B','C','D'][optIdx]}</span>
+                    <span>${escapeHtml(opt)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `}
+
+          ${hasAnswered ? `
+            <div class="mt-4 p-3.5 rounded-xl bg-[#0b0f19] border ${isCorrect ? 'border-emerald-500/40' : 'border-rose-500/40'} text-xs text-slate-300 space-y-1">
+              <strong class="${isCorrect ? 'text-emerald-400' : 'text-rose-400'}">${isCorrect ? 'Bonne réponse !' : 'Réponse incorrecte.'}</strong>
+              ${!isCorrect ? `<p class="text-emerald-400">Correction : <span class="font-semibold">${escapeHtml(item.options[item.correct])}</span></p>` : ''}
+              ${item.expl ? `<p>${escapeHtml(item.expl)}</p>` : ''}
+            </div>
+            <div class="mt-4 flex justify-end">
+              <button onclick="nextQuizQuestion()" class="gradient-accent text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow">
+                ${i + 1 === total ? 'Voir mon score' : 'Question suivante →'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      if (isTextMode && !hasAnswered) {
+        const input = document.getElementById('quiz-typed-input');
+        if (input) input.focus();
+      }
+    }
+
+    function submitTypedQuizAnswer(e) {
+      e.preventDefault();
+      const input = document.getElementById('quiz-typed-input');
+      const val = input ? input.value.trim() : '';
+      if (!val) {
+        showToast('Écris une réponse avant de valider !', '⚠️');
+        return;
+      }
+      activeQuizState.typedAnswers[activeQuizState.index] = val;
+      renderQuizPlayer(document.getElementById('subject-tab-content'));
+    }
+
+    function answerQuiz(optIdx) {
+      activeQuizState.answers[activeQuizState.index] = optIdx;
+      renderQuizPlayer(document.getElementById('subject-tab-content'));
+    }
+
+    function nextQuizQuestion() {
+      const quiz = appData.quizzes.find(q => q.id === activeQuizState.quizId);
+      if (activeQuizState.index + 1 < quiz.questions.length) {
+        activeQuizState.index++;
+      } else {
+        activeQuizState.finished = true;
+      }
+      renderQuizPlayer(document.getElementById('subject-tab-content'));
+    }
+
+    // =========================================================================
+    // 6. ACTIONS: Toggle / Delete / Read Fiche
+    // =========================================================================
+    function toggleFicheReviewed(id) {
+      const f = appData.fiches.find(x => x.id === id);
+      if (f) {
+        f.reviewed = !f.reviewed;
+        saveData();
+        if (currentView === 'subject') renderSubjectDetail();
+        if (currentView === 'today') renderTodayView(false);
+        showToast(f.reviewed ? 'Fiche marquée maîtrisée !' : 'Fiche à revoir', f.reviewed ? '✅' : '🔄');
+      }
+    }
+
+    function toggleFormulaReviewed(id) {
+      const f = appData.formulas.find(x => x.id === id);
+      if (f) {
+        f.reviewed = !f.reviewed;
+        saveData();
+        renderSubjectDetail();
+      }
+    }
+
+    function deleteFiche(id) {
+      appData.fiches = appData.fiches.filter(x => x.id !== id);
+      saveData();
+      renderSubjectDetail();
+      showToast('Fiche supprimée', '🗑️');
+    }
+
+    function deleteFormula(id) {
+      appData.formulas = appData.formulas.filter(x => x.id !== id);
+      saveData();
+      renderSubjectDetail();
+      showToast('Formule supprimée', '🗑️');
+    }
+
+    function deleteQuiz(id) {
+      appData.quizzes = appData.quizzes.filter(x => x.id !== id);
+      saveData();
+      renderSubjectDetail();
+      showToast('Quiz supprimé', '🗑️');
+    }
+
+    function openReadFiche(id) {
+      const f = appData.fiches.find(x => x.id === id);
+      if (!f) return;
+      const s = SUBJECTS.find(x => x.id === f.subjectId);
+      document.getElementById('read-fiche-subject').textContent = s ? s.name : '';
+      document.getElementById('read-fiche-title').textContent = f.title;
+
+      let html = '';
+      if (f.summary) html += `<div class="bg-[#0b0f19] border border-[#232d42] p-3.5 rounded-xl"><p class="text-slate-200">${escapeHtml(f.summary)}</p></div>`;
+      if (f.structure?.length) {
+        html += `<div class="space-y-3"><h4 class="font-bold text-amber-400">Plan détaillé du cours (Thèmes • Chapitres • Sous-chapitres)</h4>`;
+        html += f.structure.map(th => `
+          <div class="bg-[#0b0f19] border border-[#232d42] rounded-2xl p-4 space-y-2.5">
+            <div class="text-sm font-extrabold text-white">📌 ${escapeHtml(th.theme || 'Thème')}</div>
+            ${(th.chapters || []).map(ch => `
+              <div class="pl-3 border-l-2 border-violet-500/40 space-y-1.5">
+                <div class="text-xs font-bold text-violet-300">${escapeHtml(ch.title || 'Chapitre')}</div>
+                ${(ch.subchapters || []).map(sub => `
+                  <div class="bg-[#131a29] border border-[#232d42] rounded-xl p-2.5 space-y-1">
+                    <div class="text-xs font-semibold text-blue-300">▸ ${escapeHtml(sub.title || 'Sous-chapitre')}</div>
+                    ${sub.explanation ? `<p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(sub.explanation)}</p>` : ''}
+                    ${sub.keyPoints?.length ? `<ul class="list-disc pl-4 space-y-0.5 text-[11px] text-slate-400">${sub.keyPoints.map(kp => `<li>${escapeHtml(kp)}</li>`).join('')}</ul>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>
+        `).join('');
+        html += `</div>`;
+      }
+      if (f.definitions?.length) html += `<div><h4 class="font-bold text-violet-400 mb-1.5">Définitions</h4><ul class="list-disc pl-5 space-y-1 text-slate-300">${f.definitions.map(d => `<li>${escapeHtml(d)}</li>`).join('')}</ul></div>`;
+      if (f.theorems?.length) html += `<div><h4 class="font-bold text-blue-400 mb-1.5">Théorèmes & Propriétés</h4><ul class="list-disc pl-5 space-y-1 text-slate-300">${f.theorems.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul></div>`;
+      if (f.examples?.length) html += `<div><h4 class="font-bold text-emerald-400 mb-1.5">Exemples</h4><ul class="list-disc pl-5 space-y-1 text-slate-300 font-mono text-xs">${f.examples.map(e => `<li>${escapeHtml(e)}</li>`).join('')}</ul></div>`;
+      document.getElementById('read-fiche-body').innerHTML = html;
+
+      const btn = document.getElementById('read-fiche-toggle-btn');
+      btn.textContent = f.reviewed ? '✓ Maîtrisée' : 'Marquer maîtrisée';
+      btn.className = f.reviewed
+        ? 'px-4 py-2 rounded-xl text-sm font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+        : 'px-4 py-2 rounded-xl text-sm font-bold gradient-accent text-white';
+      btn.onclick = () => { toggleFicheReviewed(id); openReadFiche(id); };
+
+      openModal('modal-read-fiche');
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Formule copiée !', '📋');
+    }
+
+    // =========================================================================
+    // 7. À RÉVISER AUJOURD'HUI (3 random fiches)
+    // =========================================================================
+    function renderTodayView(forceRefresh = false) {
+      const container = document.getElementById('today-fiches-container');
+      const all = appData.fiches;
+      if (!all.length) {
+        container.innerHTML = `<div class="col-span-full text-center py-12 bg-[#131a29] border border-dashed border-[#232d42] rounded-2xl text-slate-400">Aucune fiche disponible pour le moment.</div>`;
+        return;
+      }
+
+      if (forceRefresh || !todaySampleIds.length) {
+        const shuffled = [...all].sort(() => Math.random() - 0.5);
+        todaySampleIds = shuffled.slice(0, 3).map(f => f.id);
+      }
+
+      const selected = todaySampleIds.map(id => all.find(f => f.id === id)).filter(Boolean);
+      container.innerHTML = selected.map(f => {
+        const s = SUBJECTS.find(x => x.id === f.subjectId);
+        return `
+          <div onclick="openReadFiche('${f.id}')" class="cursor-pointer bg-[#131a29] hover:bg-[#1a2338] border ${f.reviewed ? 'border-emerald-500/40' : 'border-[#232d42]'} rounded-2xl p-5 flex flex-col justify-between transition-all shadow-sm">
+            <div>
+              <span class="text-[11px] font-bold text-violet-400 uppercase tracking-wider">${s ? s.name : ''}</span>
+              <h3 class="text-base font-bold text-white mt-1 mb-2">${escapeHtml(f.title)}</h3>
+              <p class="text-xs text-slate-400 line-clamp-3">${escapeHtml(f.summary || '')}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[#232d42] flex items-center justify-between text-xs font-semibold">
+              <span class="text-violet-400">Lire →</span>
+              <span class="${f.reviewed ? 'text-emerald-400' : 'text-amber-400'}">${f.reviewed ? '✓ Révisée' : 'À revoir'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 8. PLANNING (Colles & DS)
+    // =========================================================================
+    function renderPlanning() {
+      populateSubjectSelects();
+      const list = [...appData.planning].sort((a, b) => a.date.localeCompare(b.date));
+      const container = document.getElementById('planning-list');
+
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-10 bg-[#131a29] border border-dashed border-[#232d42] rounded-2xl text-slate-400 text-sm">Aucune colle ni DS prévu.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const s = SUBJECTS.find(x => x.id === item.subjectId);
+        const isDS = item.type === 'DS';
+        return `
+          <div class="bg-[#131a29] border ${item.done ? 'border-emerald-500/30 opacity-75' : 'border-[#232d42]'} rounded-2xl p-4 flex items-center gap-3.5 transition-all">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="togglePlanningDone('${item.id}')" class="w-5 h-5 rounded accent-violet-600 cursor-pointer shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isDS ? 'bg-rose-500/15 text-rose-400' : 'bg-blue-500/15 text-blue-400'}">${item.type}</span>
+                <span class="text-xs font-semibold text-violet-400">${s ? s.name : ''}</span>
+                <span class="text-xs text-slate-400">• ${item.date}</span>
+              </div>
+              <p class="text-sm font-medium ${item.done ? 'line-through text-slate-500' : 'text-white'}">${escapeHtml(item.topic)}</p>
+            </div>
+            <button onclick="deletePlanningItem('${item.id}')" class="text-slate-500 hover:text-rose-400 p-1 text-lg leading-none">&times;</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addPlanningItem(e) {
+      e.preventDefault();
+      appData.planning.push({
+        id: 'p-' + Date.now(),
+        type: document.getElementById('plan-type').value,
+        subjectId: document.getElementById('plan-subject').value,
+        date: document.getElementById('plan-date').value,
+        topic: document.getElementById('plan-topic').value.trim(),
+        done: false
+      });
+      saveData();
+      document.getElementById('plan-topic').value = '';
+      renderPlanning();
+      showToast('Ajouté au planning !', '📅');
+    }
+
+    function togglePlanningDone(id) {
+      const p = appData.planning.find(x => x.id === id);
+      if (p) { p.done = !p.done; saveData(); renderPlanning(); }
+    }
+
+    function deletePlanningItem(id) {
+      appData.planning = appData.planning.filter(x => x.id !== id);
+      saveData();
+      renderPlanning();
+    }
+
+    // =========================================================================
+    // 9. MANUAL ADD MODALS (from FAB)
+    // =========================================================================
+    function openAIGenModal() { toggleFABMenu(false); openModal('modal-ai-input'); }
+    function openManualFicheModal() { toggleFABMenu(false); populateSubjectSelects(); openModal('modal-manual-fiche'); }
+    function openManualFormulaModal() { toggleFABMenu(false); populateSubjectSelects(); openModal('modal-manual-formula'); }
+    function openManualQuizModal() { toggleFABMenu(false); populateSubjectSelects(); openModal('modal-manual-quiz'); }
+
+    function saveManualFiche(e) {
+      e.preventDefault();
+      const splitLines = id => document.getElementById(id).value.split('\n').map(s => s.trim()).filter(Boolean);
+      appData.fiches.unshift({
+        id: 'f-' + Date.now(),
+        subjectId: document.getElementById('mf-subject').value,
+        title: document.getElementById('mf-title').value.trim(),
+        summary: document.getElementById('mf-summary').value.trim(),
+        definitions: splitLines('mf-defs'),
+        theorems: splitLines('mf-theorems'),
+        examples: splitLines('mf-examples'),
+        reviewed: false,
+        createdAt: Date.now()
+      });
+      saveData();
+      closeModal('modal-manual-fiche');
+      e.target.reset();
+      if (currentView === 'home') renderHome();
+      if (currentView === 'subject') renderSubjectDetail();
+      showToast('Fiche ajoutée !', '📝');
+    }
+
+    function saveManualFormula(e) {
+      e.preventDefault();
+      appData.formulas.unshift({
+        id: 'fm-' + Date.now(),
+        subjectId: document.getElementById('mform-subject').value,
+        name: document.getElementById('mform-name').value.trim(),
+        expression: document.getElementById('mform-expr').value.trim(),
+        explanation: document.getElementById('mform-expl').value.trim(),
+        reviewed: false
+      });
+      saveData();
+      closeModal('modal-manual-formula');
+      e.target.reset();
+      if (currentView === 'home') renderHome();
+      if (currentView === 'subject') renderSubjectDetail();
+      showToast('Formule ajoutée !', '📐');
+    }
+
+    function saveManualQuiz(e) {
+      e.preventDefault();
+      const subjectId = document.getElementById('mq-subject').value;
+      const title = document.getElementById('mq-title').value.trim();
+      const q = {
+        q: document.getElementById('mq-question').value.trim(),
+        options: [
+          document.getElementById('mq-opt0').value.trim(),
+          document.getElementById('mq-opt1').value.trim(),
+          document.getElementById('mq-opt2').value.trim(),
+          document.getElementById('mq-opt3').value.trim(),
+        ],
+        correct: parseInt(document.getElementById('mq-correct').value, 10),
+        expl: document.getElementById('mq-expl').value.trim()
+      };
+      let existing = appData.quizzes.find(x => x.subjectId === subjectId && x.title.toLowerCase() === title.toLowerCase());
+      if (existing) existing.questions.push(q);
+      else appData.quizzes.unshift({ id: 'q-' + Date.now(), subjectId, title, questions: [q] });
+      saveData();
+      closeModal('modal-manual-quiz');
+      e.target.reset();
+      if (currentView === 'home') renderHome();
+      if (currentView === 'subject') renderSubjectDetail();
+      showToast('Question ajoutée au quiz !', '❓');
+    }
+
+    // =========================================================================
+    // 10. GEMINI API GENERATION (Fiche + Formules + EXACTLY 20-question Quiz)
+    // =========================================================================
+    function detectSubjectIdFromTopic(rawTopic) {
+      const lower = (rawTopic || '').toLowerCase();
+
+      if (/\b(info|informatique|langage c|\bc\b|pointeur|malloc|struct|printf|scanf|boucle|tableau|compil|algorithme|complexit|recursion|récursion)\b/.test(lower)) {
+        return 'info-c';
+      }
+      if (/\b(algèb|algebre|espace vectoriel|famille libre|base|dimension|matrice|déterminant|determinant|polynôm|polynom|application linéaire|endomorphisme|noyau|image)\b/.test(lower)) {
+        return 'algebre';
+      }
+      if (/\b(analys|suite|limite|continuit|dériv|deriv|intégral|integral|primitive|équa.?diff|taylor|développement limité|série|serie)\b/.test(lower)) {
+        return 'analyse';
+      }
+      if (/\b(électrocin|electrocin|circuit|kirchhoff|maille|nœud|noeud|rlc|arqs|condensateur|bobine|thévenin|norton|filtr)\b/.test(lower)) {
+        return 'electrocinetique';
+      }
+      if (/\b(mécanique du point|mecanique du point|cinématique|cinematique|dynamique|newton|énergie mécanique|energie mecanique|oscillateur|pendule|frottement|frenet)\b/.test(lower)) {
+        return 'mecanique';
+      }
+      if (/\b(si\b|sciences de l'ingénieur|sciences de l'ingenieur|asservissement|automatique|bloc|fonction de transfert|bode|correcteur|statique|torseur|cinématique du solide|guidage|engrenage)\b/.test(lower)) {
+        return 'si';
+      }
+      if (/\b(anglais|english|grammar|tenses|vocabulary|translation|thème anglais|version anglaise)\b/.test(lower)) {
+        return 'anglais';
+      }
+      if (/\b(espagnol|español|subjuntivo|ser y estar|léxico|traducción)\b/.test(lower)) {
+        return 'espagnol';
+      }
+      if (/\b(allemand|deutsch|kasus|deklin|konjunktiv|wortschatz)\b/.test(lower)) {
+        return 'allemand';
+      }
+      if (/\b(teeo|expression écrite|expression ecrite|expression orale|résumé|synthese|synthèse|essai|argumentation|rhétorique)\b/.test(lower)) {
+        return 'teeo';
+      }
+      if (/\b(communication|emploi|cv|lettre de motivation|entretien|recrutement|management|travail en équipe|projet professionnel)\b/.test(lower)) {
+        return 'comm-emploi';
+      }
+
+      return null;
+    }
+
+    function buildSubjectFallbackTemplate(subjectId, topic) {
+      const templates = {
+        'algebre': {
+          focus: 'structures algébriques, espaces vectoriels, matrices et réduction',
+          defs: [
+            `Objet algébrique de "${topic}" : définition formelle, ensemble de départ et d'arrivée.`,
+            `Compatibilité aux opérations : stabilité par addition et multiplication scalaire.`
+          ],
+          thms: [
+            `Théorème de structure / dimension appliqué à "${topic}".`,
+            `Condition nécessaire et suffisante d'inversibilité, de liberté ou de diagonalisation.`
+          ],
+          ex: [
+            `Vérifier la linéarité ou le rang sur un exemple de dimension 2 ou 3.`,
+            `Identifier un contre-exemple en cas d'oubli d'hypothèse.`
+          ],
+          formulas: [
+            { name: 'Dimension d’une somme', expression: 'dim(F + G) = dim F + dim G - dim(F ∩ G)', explanation: 'Formule de Grassmann.' },
+            { name: 'Rang & noyau', expression: 'dim E = rg(f) + dim(ker f)', explanation: 'Théorème du rang.' }
+          ]
+        },
+        'analyse': {
+          focus: 'convergence, régularité, développements asymptotiques et intégration',
+          defs: [
+            `Notion centrale de "${topic}" : quantification (ε, N, δ) et domaine de validité.`,
+            `Comparaison locale / globale : domination, équivalence, négligeabilité.`
+          ],
+          thms: [
+            `Critère de régularité / convergence lié à "${topic}".`,
+            `Interversion limite / dérivation / intégration sous hypothèses.`
+          ],
+          ex: [
+            `Étudier le comportement asymptotique d'une suite ou fonction liée à "${topic}".`,
+            `Vérifier les hypothèses avant d'appliquer un théorème.`
+          ],
+          formulas: [
+            { name: 'Équivalent usuel', expression: 'sin(x) ~ x  (x → 0)', explanation: 'Valable au voisinage de 0.' },
+            { name: 'Intégration par parties', expression: '∫ u\'v = [uv] - ∫ uv\'', explanation: 'Pour fonctions de classe C¹.' }
+          ]
+        },
+        'electrocinetique': {
+          focus: 'modélisation ARQS, lois des circuits, régimes transitoire et sinusoïdal',
+          defs: [
+            `Dipôle & convention : récepteur/générateur et relation courant-tension pour "${topic}".`,
+            `Régime étudié : continu, transitoire (τ) ou sinusoïdal permanent (impédance complexe).`
+          ],
+          thms: [
+            `Lois de Kirchhoff (nœuds et mailles) appliquées à "${topic}".`,
+            `Théorèmes de superposition, Millman ou équivalents Thévenin/Norton.`
+          ],
+          ex: [
+            `Établir l'équation différentielle du montage associé à "${topic}".`,
+            `Vérifier l'homogénéité temporelle de la constante de temps.`
+          ],
+          formulas: [
+            { name: 'Impédance complexe', expression: 'Z_L = jLω ,  Z_C = 1/(jCω)', explanation: 'En régime sinusoïdal permanent.' },
+            { name: 'Pont diviseur', expression: 'V_s = V_e · Z_2 / (Z_1 + Z_2)', explanation: 'À vide (sans courant dérivé).' }
+          ]
+        },
+        'mecanique': {
+          focus: 'référentiel, torseurs/vecteurs, PFD et bilans énergétiques',
+          defs: [
+            `Système & référentiel : choix du repère galiléen pour "${topic}".`,
+            `Grandeurs cinématiques / dynamiques : position, vitesse, accélération, quantité de mouvement.`
+          ],
+          thms: [
+            `Principe fondamental de la dynamique (PFD) sur "${topic}".`,
+            `Théorèmes énergétiques (énergie cinétique, puissance, conservation).`
+          ],
+          ex: [
+            `Projeter la relation vectorielle sur la base adaptée (cartésienne, polaire, Frenet).`,
+            `Identifier les intégrales premières du mouvement.`
+          ],
+          formulas: [
+            { name: 'PFD (référentiel galiléen)', expression: 'm · a = ∑ F_ext', explanation: 'Somme des forces extérieures.' },
+            { name: 'Théorème de l’énergie cinétique', expression: 'ΔE_c = W(F_ext) + W(F_int)', explanation: 'Variation d’énergie cinétique.' }
+          ]
+        },
+        'si': {
+          focus: 'modélisation système, schémas-blocs, performances et liaisons',
+          defs: [
+            `Frontière du système & cahier des charges pour "${topic}".`,
+            `Entrées/sorties, perturbations et grandeurs physiques associées.`
+          ],
+          thms: [
+            `Analyse de stabilité, précision et rapidité (marges, erreur statique, bande passante).`,
+            `Modélisation cinématique / statique / énergétique du mécanisme.`
+          ],
+          ex: [
+            `Simplifier un schéma-bloc ou tracer le diagramme asymptotique lié à "${topic}".`,
+            `Vérifier l'adéquation avec les critères du cahier des charges.`
+          ],
+          formulas: [
+            { name: 'Boucle fermée', expression: 'H(p) = G(p) / (1 + G(p)H_r(p))', explanation: 'Fonction de transfert en boucle fermée.' },
+            { name: 'Système du 1er ordre', expression: 'H(p) = K / (1 + τp)', explanation: 'Gain statique K et constante de temps τ.' }
+          ]
+        },
+        'info-c': {
+          focus: 'langage C, mémoire, pointeurs, structures, complexité et sûreté',
+          defs: [
+            `Type, taille et alignement en C pour "${topic}".`,
+            `Adresse, déréférencement, portée et durée de vie des objets.`
+          ],
+          thms: [
+            `Maîtrise des bornes, de NULL et de la libération mémoire (malloc/free).`,
+            `Analyse de complexité temporelle et spatiale de l'algorithme en C.`
+          ],
+          ex: [
+            `Écrire et tester une fonction C claire sur "${topic}".`,
+            `Détecter les comportements indéfinis (UB) à la compilation (-Wall -Wextra).`
+          ],
+          formulas: [
+            { name: 'Allocation sécurisée', expression: 'int *p = malloc(n * sizeof(*p));', explanation: 'Toujours vérifier p != NULL puis free(p).' },
+            { name: 'Accès structure pointée', expression: 'ptr->champ == (*ptr).champ', explanation: 'Déréférencement direct d’un champ.' }
+          ]
+        },
+        'anglais': {
+          focus: 'structures grammaticales, nuances lexicales et expression académique',
+          defs: [
+            `Règle ou champ lexical clé de "${topic}" en anglais.`,
+            `Registre de langue et pièges de faux-amis.`
+          ],
+          thms: [
+            `Concordance des temps, modaux et tournures idiomatiques liées à "${topic}".`,
+            `Structuration d'une analyse ou d'une traduction fidèle au sens.`
+          ],
+          ex: [
+            `Reformuler une phrase de thème/version intégrant "${topic}".`,
+            `Repérer les marqueurs logiques pour la synthèse.`
+          ],
+          formulas: [
+            { name: 'Connecteur d’opposition', expression: 'Notwithstanding / Whereas + clause', explanation: 'Nuance soutenue pour l’essai.' },
+            { name: 'Conditionnel irréel', expression: 'If + had + V-en, would have + V-en', explanation: 'Hypothèse rétrospective.' }
+          ]
+        },
+        'espagnol': {
+          focus: 'grammaire contrastive, lexique précis et commentaire argumenté',
+          defs: [
+            `Point de langue ou thème culturel associé à "${topic}".`,
+            `Valeurs modales et temporelles en contexte.`
+          ],
+          thms: [
+            `Emploi de l'indicatif vs subjonctif et nuances de ser/estar/haber.`,
+            `Construction d'une argumentation claire en espagnol.`
+          ],
+          ex: [
+            `Exemple de phrase traduite illustrant "${topic}".`,
+            `Expression idiomatique utile en colle.`
+          ],
+          formulas: [
+            { name: 'Subjonctif hypothétique', expression: 'A pesar de que + subj./ind.', explanation: 'Selon le degré de certitude.' },
+            { name: 'Structure passive', expression: 'Se + verbo (3e pers.)', explanation: 'Impersonnel / passif réfléchi.' }
+          ]
+        },
+        'allemand': {
+          focus: 'syntaxe, déclinaisons, groupes nominaux et précision lexicale',
+          defs: [
+            `Règle grammaticale ou notion liée à "${topic}".`,
+            `Fonction syntaxique (cas, préposition, verbe).`
+          ],
+          thms: [
+            `Position du verbe (V2, finale, parenthèse) et accords dans "${topic}".`,
+            `Restitution rigoureuse du sens en traduction.`
+          ],
+          ex: [
+            `Phrase modèle illustrant "${topic}".`,
+            `Vérification du genre et du cas.`
+          ],
+          formulas: [
+            { name: 'Subordonnée causale', expression: 'da / weil + ... + Verb (fin)', explanation: 'Verbe conjugué rejeté en fin de proposition.' },
+            { name: 'Passif de processus', expression: 'werden + Partizip II', explanation: 'Action en cours.' }
+          ]
+        },
+        'teeo': {
+          focus: 'problématisation, plan dialectique, synthèse et prise de parole',
+          defs: [
+            `Enjeu central et tension du sujet "${topic}".`,
+            `Définition des termes clés pour éviter le hors-sujet.`
+          ],
+          thms: [
+            `Articulation thèse / antithèse / dépassement et transitions logiques.`,
+            `Synthèse objective : reformulation, confrontation et concision.`
+          ],
+          ex: [
+            `Formuler une problématique précise autour de "${topic}".`,
+            `Structurer une accroche et une ouverture pertinente.`
+          ],
+          formulas: [
+            { name: 'Structure d’intro', expression: 'Accroche → Définition → Problématique → Annonce', explanation: 'Cadre clair pour essai/oral.' },
+            { name: 'Reformulation synthétique', expression: 'Constat → Nuance → Enjeu commun', explanation: 'Évite le paraphrasage.' }
+          ]
+        },
+        'comm-emploi': {
+          focus: 'positionnement professionnel, clarté du message et argumentation',
+          defs: [
+            `Objectif de communication et cible associés à "${topic}".`,
+            `Preuves, compétences transférables et posture attendue.`
+          ],
+          thms: [
+            `Hiérarchisation de l'information (impact, résultats, méthode).`,
+            `Adaptation du ton à l'écrit (CV, mail, note) et à l'oral (entretien).`
+          ],
+          ex: [
+            `Rédiger un pitch ou une puce de CV orientée résultats sur "${topic}".`,
+            `Préparer une réponse structurée (situation, action, résultat).`
+          ],
+          formulas: [
+            { name: 'Méthode STAR', expression: 'Situation → Tâche → Action → Résultat', explanation: 'Structure efficace en entretien.' },
+            { name: 'Puce CV impact', expression: 'Verbe d’action + Outil/Méthode + Impact', explanation: 'Valorise l’expérience.' }
+          ]
+        }
+      };
+
+      return templates[subjectId] || templates['info-c'];
+    }
+
+    function buildLocalDemoAIData(topic, forcedSubjectId = null) {
+      const clean = topic.trim();
+      const detectedSubjectId = forcedSubjectId || detectSubjectIdFromTopic(clean) || (currentSubjectId && currentView === 'subject' ? currentSubjectId : 'info-c');
+      const subjectObj = SUBJECTS.find(s => s.id === detectedSubjectId);
+      const tpl = buildSubjectFallbackTemplate(detectedSubjectId, clean);
+
+      const questions = Array.from({ length: 20 }, (_, i) => {
+        const n = i + 1;
+        const opts = [
+          `Cadrer les hypothèses et appliquer la méthode propre à "${clean}"`,
+          `Ignorer le contexte et réciter une formule hors sujet`,
+          `Confondre définition et cas particulier`,
+          `Valider sans contrôler la cohérence finale`
+        ];
+        const correctText = opts[0];
+        for (let k = opts.length - 1; k > 0; k--) {
+          const j = Math.floor(Math.random() * (k + 1));
+          [opts[k], opts[j]] = [opts[j], opts[k]];
+        }
+        return {
+          q: `${subjectObj ? subjectObj.name : 'Matière'} — "${clean}" (Q${n}) : quelle démarche est la plus rigoureuse ?`,
+          options: opts,
+          correct: opts.indexOf(correctText),
+          expl: `Sur "${clean}" en ${subjectObj ? subjectObj.name : 'MPSI'}, la rigueur sur les hypothèses et la méthode reste prioritaire.`
+        };
+      });
+
+      return {
+        suggestedSubjectId: detectedSubjectId,
+        fiche: {
+          title: `${clean} — ${subjectObj ? subjectObj.name : 'Fiche'}`,
+          summary: `Fiche détaillée et structurée sur "${clean}" (${subjectObj ? subjectObj.name : 'MPSI'}) : ${tpl.focus}.`,
+          structure: [
+            {
+              theme: `Thème 1 : Fondamentaux de "${clean}"`,
+              chapters: [
+                {
+                  title: `Chapitre 1.1 : Cadre et définitions`,
+                  subchapters: [
+                    {
+                      title: '1.1.1 Notion principale',
+                      explanation: `Comprendre clairement à quoi sert "${clean}" en ${subjectObj ? subjectObj.name : 'MPSI'} et dans quelles hypothèses l’utiliser.`,
+                      keyPoints: tpl.defs
+                    },
+                    {
+                      title: '1.1.2 Vocabulaire et notations',
+                      explanation: `Maîtriser les notations exactes et éviter les confusions classiques dès la première lecture.`,
+                      keyPoints: [`Vérifier les conditions d’application avant chaque calcul ou raisonnement.`]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              theme: `Thème 2 : Méthodes, théorèmes et pratique`,
+              chapters: [
+                {
+                  title: `Chapitre 2.1 : Propriétés essentielles`,
+                  subchapters: [
+                    {
+                      title: '2.1.1 Théorèmes et règles clés',
+                      explanation: `Relier la théorie aux exercices types de colle et de DS.`,
+                      keyPoints: tpl.thms
+                    },
+                    {
+                      title: '2.1.2 Applications concrètes',
+                      explanation: `Mettre en pratique sur des exemples simples puis progressifs.`,
+                      keyPoints: tpl.ex
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          definitions: tpl.defs,
+          theorems: tpl.thms,
+          examples: tpl.ex
+        },
+        formulas: tpl.formulas,
+        quiz: {
+          title: `Quiz (20 Q) — ${clean}`,
+          questions
+        }
+      };
+    }
+    async function startAIGeneration(inputId, subjectSelectId = null) {
+      const rawInput = document.getElementById(inputId).value.trim();
+      if (!rawInput) {
+        showToast('Écris un chapitre ou un programme d’abord !', '⚠️');
+        return;
+      }
+
+      // Nettoie les caractères invisibles et limite à 12 000 caractères pour éviter de bloquer l'API
+      const topic = rawInput.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, 12000);
+      if (rawInput.length > 12000) {
+        showToast('Cours très long : les 12 000 premiers caractères sont analysés.', 'ℹ️');
+      }
+
+      pendingAITopic = topic;
+      const explicitSubjectId = subjectSelectId ? (document.getElementById(subjectSelectId)?.value || '') : '';
+      const detectedId = explicitSubjectId || detectSubjectIdFromTopic(topic) || (currentView === 'subject' && currentSubjectId ? currentSubjectId : null);
+      const targetSubject = SUBJECTS.find(s => s.id === detectedId);
+
+      openModal('modal-ai-loading');
+
+      const apiUrl = '/api/generate';
+      const subjectConstraint = targetSubject
+        ? `La matière OBLIGATOIRE est "${targetSubject.name}" (suggestedSubjectId: "${targetSubject.id}"). Ne génère PAS un cours d'algèbre si ce n'est pas de l'algèbre.`
+        : `Déduis la matière exacte parmi : ${SUBJECTS.map(s => `${s.id} (${s.name})`).join(', ')}.`;
+
+      const prompt = `Tu es un professeur expert en classe préparatoire MPSI (1ère année).
+${subjectConstraint}
+À partir du chapitre ou programme suivant : "${topic}"
+Génère en français un JSON strict contenant :
+1. Une fiche de révision TRÈS DÉTAILLÉE, pédagogique et facile à comprendre :
+   - un titre et un résumé global clair,
+   - "structure" : un plan complet décortiqué en THÈMES -> CHAPITRES -> SOUS-CHAPITRES (chaque sous-chapitre contient un titre, une explication claire et détaillée, et des points clés),
+   - les définitions, théorèmes et exemples essentiels.
+2. Une liste de 4 à 6 formules, règles ou syntaxes importantes (en langage C si la matière est info-c).
+3. Un quiz de STRICTEMENT 20 QUESTIONS (pas 10, exactement 20 questions numérotées) avec exactement 4 choix par question, l'index de la bonne réponse (0 à 3) réparti aléatoirement et de façon équilibrée entre A (0), B (1), C (2) et D (3), et une courte explication de la correction.`;
+
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              suggestedSubjectId: { type: "STRING" },
+              fiche: {
+                type: "OBJECT",
+                properties: {
+                  title: { type: "STRING" },
+                  summary: { type: "STRING" },
+                  structure: {
+                    type: "ARRAY",
+                    items: {
+                      type: "OBJECT",
+                      properties: {
+                        theme: { type: "STRING" },
+                        chapters: {
+                          type: "ARRAY",
+                          items: {
+                            type: "OBJECT",
+                            properties: {
+                              title: { type: "STRING" },
+                              subchapters: {
+                                type: "ARRAY",
+                                items: {
+                                  type: "OBJECT",
+                                  properties: {
+                                    title: { type: "STRING" },
+                                    explanation: { type: "STRING" },
+                                    keyPoints: { type: "ARRAY", items: { type: "STRING" } }
+                                  },
+                                  required: ["title", "explanation", "keyPoints"]
+                                }
+                              }
+                            },
+                            required: ["title", "subchapters"]
+                          }
+                        }
+                      },
+                      required: ["theme", "chapters"]
+                    }
+                  },
+                  definitions: { type: "ARRAY", items: { type: "STRING" } },
+                  theorems: { type: "ARRAY", items: { type: "STRING" } },
+                  examples: { type: "ARRAY", items: { type: "STRING" } }
+                },
+                required: ["title", "summary", "structure", "definitions", "theorems", "examples"]
+              },
+              formulas: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    name: { type: "STRING" },
+                    expression: { type: "STRING" },
+                    explanation: { type: "STRING" }
+                  },
+                  required: ["name", "expression", "explanation"]
+                }
+              },
+              quiz: {
+                type: "OBJECT",
+                properties: {
+                  title: { type: "STRING" },
+                  questions: {
+                    type: "ARRAY",
+                    items: {
+                      type: "OBJECT",
+                      properties: {
+                        q: { type: "STRING" },
+                        options: { type: "ARRAY", items: { type: "STRING" } },
+                        correct: { type: "INTEGER" },
+                        expl: { type: "STRING" }
+                      },
+                      required: ["q", "options", "correct", "expl"]
+                    }
+                  }
+                },
+                required: ["title", "questions"]
+              }
+            },
+            required: ["fiche", "formulas", "quiz"]
+          }
+        }
+      };
+
+      const maxRetries = 2;
+      let lastError = null;
+
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!res.ok) {
+            let errDetail = '';
+            try {
+              const errJson = await res.json();
+              errDetail = errJson?.error?.message || '';
+            } catch (_) {}
+            const apiErr = new Error(`HTTP ${res.status}${errDetail ? ' : ' + errDetail : ''}`);
+            apiErr.status = res.status;
+            throw apiErr;
+          }
+
+          const result = await res.json();
+          const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Réponse IA vide');
+
+          const parsed = JSON.parse(text);
+          if (detectedId) parsed.suggestedSubjectId = detectedId;
+          pendingAIData = parsed;
+          closeModal('modal-ai-loading');
+          openAIPreviewModal(topic, pendingAIData);
+          return;
+        } catch (err) {
+          lastError = err;
+          const isRetryable = err?.status === 429 || (err?.status >= 500 && err?.status < 600) || err?.name === 'TypeError';
+          if (attempt < maxRetries && isRetryable) {
+            await new Promise(r => setTimeout(r, 800 * Math.pow(2, attempt)));
+            continue;
+          }
+          break;
+        }
+      }
+
+      closeModal('modal-ai-loading');
+      pendingAIData = buildLocalDemoAIData(topic, detectedId);
+      const reason = lastError?.message ? ` (${lastError.message})` : '';
+      showToast(`API indisponible${reason} — aperçu généré pour ${targetSubject ? targetSubject.name : 'la matière détectée'}.`, '⚠️');
+      openAIPreviewModal(topic, pendingAIData);
+    }
+
+    function onPreviewSubjectChange() {
+      if (!pendingAITopic) return;
+      const chosenSubjectId = document.getElementById('preview-subject-select').value;
+      pendingAIData = buildLocalDemoAIData(pendingAITopic, chosenSubjectId);
+      openAIPreviewModal(pendingAITopic, pendingAIData);
+    }
+
+    function openAIPreviewModal(rawTopic, data) {
+      populateSubjectSelects();
+      document.getElementById('preview-title').textContent = data.fiche.title;
+
+      // Auto-select likely subject
+      const select = document.getElementById('preview-subject-select');
+      const detected = detectSubjectIdFromTopic(`${rawTopic} ${data.fiche?.title || ''} ${data.fiche?.summary || ''}`);
+      const validIds = new Set(SUBJECTS.map(s => s.id));
+      if (data.suggestedSubjectId && validIds.has(data.suggestedSubjectId)) {
+        select.value = data.suggestedSubjectId;
+      } else if (detected) {
+        select.value = detected;
+      } else if (currentView === 'subject' && currentSubjectId) {
+        select.value = currentSubjectId;
+      }
+
+      const qCount = data.quiz.questions?.length || 0;
+      const structurePreview = (data.fiche.structure || []).length
+        ? `<div class="mt-3 space-y-2 border-t border-[#232d42] pt-3">
+            ${data.fiche.structure.map(th => `
+              <div class="text-xs">
+                <div class="font-bold text-white">📌 ${escapeHtml(th.theme || '')}</div>
+                ${(th.chapters || []).map(ch => `
+                  <div class="pl-3 mt-1 text-violet-300 font-semibold">${escapeHtml(ch.title || '')}</div>
+                  ${(ch.subchapters || []).map(sub => `
+                    <div class="pl-6 text-[11px] text-slate-400">▸ ${escapeHtml(sub.title || '')}</div>
+                  `).join('')}
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>`
+        : '';
+      document.getElementById('preview-body').innerHTML = `
+        <div class="bg-[#0b0f19] border border-[#232d42] rounded-2xl p-4">
+          <span class="text-xs font-bold text-amber-400 uppercase">1. Fiche de révision détaillée</span>
+          <p class="text-sm text-slate-200 mt-1.5">${escapeHtml(data.fiche.summary)}</p>
+          <p class="text-xs text-slate-400 mt-2">${data.fiche.definitions.length} définitions • ${data.fiche.theorems.length} théorèmes • ${data.fiche.examples.length} exemples</p>
+          ${structurePreview}
+        </div>
+        <div class="bg-[#0b0f19] border border-[#232d42] rounded-2xl p-4">
+          <span class="text-xs font-bold text-blue-400 uppercase">2. Formules clés (${data.formulas.length})</span>
+          <ul class="mt-2 space-y-1.5 text-xs">
+            ${data.formulas.map(fm => `<li class="flex justify-between gap-2"><span class="text-slate-300 font-semibold">${escapeHtml(fm.name)}</span><code class="text-violet-300 font-mono">${escapeHtml(fm.expression)}</code></li>`).join('')}
+          </ul>
+        </div>
+        <div class="bg-[#0b0f19] border border-[#232d42] rounded-2xl p-4">
+          <span class="text-xs font-bold text-emerald-400 uppercase">3. Quiz généré (${qCount} questions)</span>
+          <p class="text-xs text-slate-300 mt-1 font-medium">${escapeHtml(data.quiz.title)}</p>
+        </div>
+      `;
+
+      openModal('modal-ai-preview');
+    }
+
+    function saveAIGeneratedContent() {
+      if (!pendingAIData) return;
+      const subjectId = document.getElementById('preview-subject-select').value;
+      const ts = Date.now();
+
+      appData.fiches.unshift({
+        id: 'f-' + ts,
+        subjectId,
+        title: pendingAIData.fiche.title,
+        summary: pendingAIData.fiche.summary,
+        structure: pendingAIData.fiche.structure || [],
+        definitions: pendingAIData.fiche.definitions || [],
+        theorems: pendingAIData.fiche.theorems || [],
+        examples: pendingAIData.fiche.examples || [],
+        reviewed: false,
+        createdAt: ts
+      });
+
+      (pendingAIData.formulas || []).forEach((fm, idx) => {
+        appData.formulas.unshift({
+          id: `fm-${ts}-${idx}`,
+          subjectId,
+          name: fm.name,
+          expression: fm.expression,
+          explanation: fm.explanation || '',
+          reviewed: false
+        });
+      });
+
+      appData.quizzes.unshift({
+        id: 'q-' + ts,
+        subjectId,
+        title: pendingAIData.quiz.title,
+        questions: pendingAIData.quiz.questions || []
+      });
+
+      saveData();
+      closeModal('modal-ai-preview');
+      pendingAIData = null;
+      document.getElementById('ai-input-home').value = '';
+      navigate('subject', subjectId);
+      showToast('Fiche, formules et quiz de 20 questions sauvegardés !', '🎉');
+    }
+
+    function launchPreviewQuizNow() {
+      if (!pendingAIData || !pendingAIData.quiz?.questions?.length) {
+        showToast('Aucun quiz disponible dans cet aperçu.', '⚠️');
+        return;
+      }
+      const subjectId = document.getElementById('preview-subject-select').value;
+      const tempQuizId = 'q-preview-temp';
+      appData.quizzes = appData.quizzes.filter(q => q.id !== tempQuizId);
+      appData.quizzes.unshift({
+        id: tempQuizId,
+        subjectId,
+        title: pendingAIData.quiz.title + ' (Aperçu)',
+        questions: pendingAIData.quiz.questions
+      });
+
+      closeModal('modal-ai-preview');
+      currentSubjectId = subjectId;
+      currentSubjectTab = 'quiz';
+      navigate('subject', subjectId);
+      startQuiz(tempQuizId);
+      showToast('Quiz lancé sans sauvegarde !', '⚡');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    // Initialize app
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+      applyTheme(savedTheme);
+      populateSubjectSelects();
+      navigate('home');
+    });
+  </script>
+</body>
 </html>
