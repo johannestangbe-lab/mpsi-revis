@@ -167,12 +167,12 @@
           >
             <option value="">Détection auto</option>
           </select>
-          <input
+          <textarea
             id="ai-input-home"
-            type="text"
+            rows="2"
             placeholder="Colle ton chapitre ou ton cours ici... Ex : Pointeurs, Circuits RLC, Espaces vectoriels"
-            class="w-full bg-[#0b0f19] border border-[#232d42] focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 rounded-xl px-4 py-3.5 text-sm text-white placeholder-slate-500 outline-none transition-all"
-          />
+            class="w-full bg-[#0b0f19] border border-[#232d42] focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all resize-y min-h-[52px] max-h-48"
+          ></textarea>
           <button
             onclick="startAIGeneration('ai-input-home', 'ai-subject-home')"
             class="gradient-accent hover:opacity-95 active:scale-[0.98] text-white font-bold px-6 py-3.5 rounded-xl text-sm shadow-lg transition-all flex items-center justify-center gap-2 shrink-0"
@@ -1757,10 +1757,16 @@
       };
     }
     async function startAIGeneration(inputId, subjectSelectId = null) {
-      const topic = document.getElementById(inputId).value.trim();
-      if (!topic) {
+      const rawInput = document.getElementById(inputId).value.trim();
+      if (!rawInput) {
         showToast('Écris un chapitre ou un programme d’abord !', '⚠️');
         return;
+      }
+
+      // Nettoie les caractères invisibles et limite à 12 000 caractères pour éviter de bloquer l'API
+      const topic = rawInput.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').slice(0, 12000);
+      if (rawInput.length > 12000) {
+        showToast('Cours très long : les 12 000 premiers caractères sont analysés.', 'ℹ️');
       }
 
       pendingAITopic = topic;
